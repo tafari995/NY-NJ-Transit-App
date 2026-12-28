@@ -1,1 +1,0 @@
-/* Placeholder for the built app bundle. Rebuild the frontend to restore the real app. */
