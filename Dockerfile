@@ -1,27 +1,19 @@
-FROM python:3.12-slim
+FROM oven/bun:1
 
 WORKDIR /app
 
-# Copy uv from its official image — no curl/wget needed
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+# Dependency layer (re-runs only when package.json or bun.lock change)
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 
-# Dependency layer (re-runs only when pyproject.toml or uv.lock change)
-COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen
+# Config files that Vite needs at startup
+COPY vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json ./
+COPY postcss.config.js tailwind.config.js ./
+COPY index.html ./
 
-# Application source (individual files so the image stays lean and hot-reload
-# volume mounts only cover what developers actually edit)
-COPY app.py db.py routes.py \
-     transit_general.py transit_alerts.py \
-     path_arrivals.py lirr_arrivals.py mnr_arrivals.py subway_arrivals.py njt_arrivals.py ./
-COPY data/ ./data/
+# Source (overridden at runtime by the docker-compose volume mount)
+COPY src/ ./src/
 
-EXPOSE 8000
+EXPOSE 5173
 
-# stdlib-only health check — no dependency on httpx being on PATH
-HEALTHCHECK --interval=10s --timeout=5s --start-period=20s --retries=5 \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"
-
-CMD ["uv", "run", "uvicorn", "app:asgi", \
-     "--host", "0.0.0.0", "--port", "8000", \
-     "--reload", "--reload-exclude", ".venv"]
+CMD ["bunx", "vite", "--host", "0.0.0.0", "--port", "5173", "--strictPort"]
