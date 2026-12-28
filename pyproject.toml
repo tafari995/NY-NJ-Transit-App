@@ -1,0 +1,22 @@
+[project]
+name = "transit-dashboard-ai"
+version = "0.1.0"
+description = "Transit dashboard for NJ Transit, PATH, and NYC MTA trains with AI route planning"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.135.1",
+    "uvicorn==0.41.0",
+    "httpx==0.28.1",
+    "python-multipart==0.0.22",
+    "watchfiles==1.1.1",
+    "gtfs-realtime-bindings>=2.0.0",
+    "google-genai>=2.8.0",
+    "sqlalchemy>=2.0.0",
+    "psycopg2-binary>=2.9.0",
+]
+
+[tool.uv]
+exclude-newer = "14 days"
+# workshop-connect is published by us; exempt from the rolling window.
+exclude-newer-package = { workshop-connect = "2027-01-01" }
