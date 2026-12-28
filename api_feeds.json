@@ -18,5 +18,5 @@
     "subway": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_supplemented.zip"
   },
   "path_gtfsrt": "https://path.transitdata.nyc/gtfsrt",
-  "njt_gtfsrt_base": "https://raildata.njtransit.com/api/GTFSRT"
+  "njt_realtime_trains": "https://raildata.njtransit.com/api/TrainData"
 }
