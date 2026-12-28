@@ -1,0 +1,76 @@
+services:
+
+  # ── Database ────────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: transit
+      POSTGRES_USER: transit
+      POSTGRES_PASSWORD: transit
+    ports:
+      - "5433:5432"        # exposed so you can inspect the DB from the host (host:5433 → container:5432)
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U transit -d transit"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── FastAPI backend ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      # Point SQLAlchemy at the postgres SERVICE NAME, not localhost
+      DATABASE_URL: postgresql://transit:transit@postgres:5432/transit
+      # API keys are read from the .env file at the project root;
+      # docker compose loads .env automatically.
+      MTA_API_KEY: ${MTA_API_KEY:-}
+      NJT_API_KEY: ${NJT_API_KEY:-}
+      NJT_USERNAME: ${NJT_USERNAME:-}
+      NJT_PASSWORD: ${NJT_PASSWORD:-}
+    volumes:
+      # Mount only source files so that .venv stays inside the image layer.
+      # Changes to these files trigger uvicorn --reload inside the container.
+      - ./app.py:/app/app.py
+      - ./db.py:/app/db.py
+      - ./routes.py:/app/routes.py
+      - ./transit_data.py:/app/transit_data.py
+      - ./transit_general.py:/app/transit_general.py
+      - ./transit_alerts.py:/app/transit_alerts.py
+      - ./path_arrivals.py:/app/path_arrivals.py
+      - ./lirr_arrivals.py:/app/lirr_arrivals.py
+      - ./mnr_arrivals.py:/app/mnr_arrivals.py
+      - ./subway_arrivals.py:/app/subway_arrivals.py
+      - ./njt_arrivals.py:/app/njt_arrivals.py
+      - ./data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy   # wait for pg_isready before starting
+
+  # ── Vite dev server (frontend) ──────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"        # open http://localhost:5173 in your browser
+    environment:
+      # Tells vite.config.ts to proxy /api to the backend SERVICE NAME
+      VITE_BACKEND_HOST: backend
+      VITE_BACKEND_PORT: 8000
+    volumes:
+      # Mount src/ and index.html so Vite HMR picks up edits immediately.
+      # node_modules stays inside the image layer.
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+    depends_on:
+      backend:
+        condition: service_healthy   # wait for /api/health before starting Vite
+
+volumes:
+  postgres_data:

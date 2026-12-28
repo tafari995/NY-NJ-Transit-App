@@ -11,7 +11,7 @@ RUN uv sync --frozen
 
 # Application source (individual files so the image stays lean and hot-reload
 # volume mounts only cover what developers actually edit)
-COPY app.py db.py routes.py secrets_utils.py \
+COPY app.py db.py routes.py \
      transit_general.py transit_alerts.py \
      path_arrivals.py lirr_arrivals.py mnr_arrivals.py subway_arrivals.py njt_arrivals.py ./
 COPY data/ ./data/
