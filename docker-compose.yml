@@ -39,7 +39,6 @@ services:
       - ./app.py:/app/app.py
       - ./db.py:/app/db.py
       - ./routes.py:/app/routes.py
-      - ./transit_data.py:/app/transit_data.py
       - ./transit_general.py:/app/transit_general.py
       - ./transit_alerts.py:/app/transit_alerts.py
       - ./path_arrivals.py:/app/path_arrivals.py
