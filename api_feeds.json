@@ -1,0 +1,22 @@
+{
+  "mta_alerts": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/camsys%2Fall-alerts",
+  "mta_trips": {
+    "lirr": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/lirr%2Fgtfs-lirr",
+    "mnr": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/mnr%2Fgtfs-mnr",
+    "subway_1234567": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs",
+    "subway_ace": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-ace",
+    "subway_bdfm": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-bdfm",
+    "subway_g": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-g",
+    "subway_jz": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-jz",
+    "subway_l": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-l",
+    "subway_nqrw": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-nqrw",
+    "subway_sir": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-si"
+  },
+  "mta_static_gtfs": {
+    "lirr": "https://rrgtfsfeeds.s3.amazonaws.com/gtfslirr.zip",
+    "mnr": "https://rrgtfsfeeds.s3.amazonaws.com/gtfsmnr.zip",
+    "subway": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_supplemented.zip"
+  },
+  "path_gtfsrt": "https://path.transitdata.nyc/gtfsrt",
+  "njt_gtfsrt_base": "https://raildata.njtransit.com/api/GTFSRT"
+}

@@ -1,0 +1,46 @@
+{
+  "Northeast Corridor": {
+    "color": "C0110F",
+    "major_stations": ["New York Penn Station", "Newark Penn Station", "Metropark", "Metuchen", "Edison", "New Brunswick", "Princeton Junction", "Hamilton", "Trenton"]
+  },
+  "North Jersey Coast": {
+    "color": "0072CE",
+    "major_stations": ["New York Penn Station", "Newark Penn Station", "Newark Airport", "Linden", "Rahway", "Perth Amboy", "Woodbridge", "Aberdeen-Matawan", "Long Branch", "Asbury Park", "Point Pleasant Beach", "Bay Head"]
+  },
+  "Raritan Valley": {
+    "color": "F5A800",
+    "major_stations": ["Newark Penn Station", "Union", "Westfield", "Plainfield", "Bound Brook", "Somerville", "Raritan", "High Bridge"]
+  },
+  "Main Line": {
+    "color": "004B8D",
+    "major_stations": ["Hoboken", "Secaucus Junction", "Passaic", "Paterson", "Ridgewood", "Suffern"]
+  },
+  "Bergen County": {
+    "color": "004B8D",
+    "major_stations": ["Hoboken", "Secaucus Junction", "Rutherford", "Radburn", "Paterson", "Spring Valley"]
+  },
+  "Pascack Valley": {
+    "color": "004B8D",
+    "major_stations": ["Hoboken", "Secaucus Junction", "Rutherford", "Montvale", "Pearl River", "Spring Valley"]
+  },
+  "Port Jervis": {
+    "color": "0078C1",
+    "major_stations": ["Hoboken", "Secaucus Junction", "Newark Broad Street", "Montclair", "Hackettstown", "Port Jervis"]
+  },
+  "Morris & Essex": {
+    "color": "7B2D8E",
+    "major_stations": ["Hoboken", "Newark Broad Street", "Maplewood", "Summit", "Morristown", "Dover", "Hackettstown"]
+  },
+  "Montclair-Boonton": {
+    "color": "7B2D8E",
+    "major_stations": ["Hoboken", "Newark Broad Street", "Montclair", "Boonton", "Dover", "Hackettstown"]
+  },
+  "Gladstone": {
+    "color": "7B2D8E",
+    "major_stations": ["Hoboken", "Newark Broad Street", "Summit", "Gladstone"]
+  },
+  "Princeton Shuttle": {
+    "color": "C0110F",
+    "major_stations": ["Princeton Junction", "Princeton"]
+  }
+}

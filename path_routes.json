@@ -1,0 +1,37 @@
+{
+  "862": {
+    "name": "Newark – World Trade Center",
+    "color": "D93A30",
+    "stations": ["Newark", "Harrison", "Journal Square", "Grove Street", "Exchange Place", "World Trade Center"]
+  },
+  "860": {
+    "name": "Hoboken – World Trade Center",
+    "color": "65C100",
+    "stations": ["Hoboken", "Newport", "Exchange Place", "World Trade Center"]
+  },
+  "861": {
+    "name": "Journal Square – 33 St",
+    "color": "FF9900",
+    "stations": ["Journal Square", "Grove Street", "Christopher St", "9 St", "14 St", "23 St", "33 St"]
+  },
+  "859": {
+    "name": "Hoboken – 33 St",
+    "color": "4D92FB",
+    "stations": ["Hoboken", "Christopher St", "9 St", "14 St", "23 St", "33 St"]
+  },
+  "1024": {
+    "name": "Journal Square – 33 St (via Hoboken)",
+    "color": "FF9900",
+    "stations": ["Journal Square", "Grove Street", "Newport", "Hoboken", "Christopher St", "9 St", "14 St", "23 St", "33 St"]
+  },
+  "77285": {
+    "name": "World Trade Center – 33 St",
+    "color": "65C100",
+    "stations": ["World Trade Center", "Exchange Place", "Grove Street", "Christopher St", "9 St", "14 St", "23 St", "33 St"]
+  },
+  "74320": {
+    "name": "Newark – Harrison Shuttle",
+    "color": "8C3C96",
+    "stations": ["Newark", "Harrison"]
+  }
+}

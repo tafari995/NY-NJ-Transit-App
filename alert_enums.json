@@ -1,0 +1,36 @@
+{
+  "cause": {
+    "0": "Unknown",
+    "1": "Other",
+    "2": "Technical Problem",
+    "3": "Strike",
+    "4": "Demonstration",
+    "5": "Accident",
+    "6": "Holiday",
+    "7": "Weather",
+    "8": "Maintenance",
+    "9": "Construction",
+    "10": "Police Activity",
+    "11": "Medical Emergency"
+  },
+  "effect": {
+    "0": "No Service",
+    "1": "Reduced Service",
+    "2": "Significant Delays",
+    "3": "Detour",
+    "4": "Additional Service",
+    "5": "Modified Service",
+    "6": "Other Effect",
+    "7": "Unknown Effect",
+    "8": "Stop Moved",
+    "9": "No Effect",
+    "10": "Accessibility Issue"
+  },
+  "agency_names": {
+    "MTASBWY": "MTA Subway",
+    "MTA NYCT": "MTA NYC Transit",
+    "MTABC": "MTA Bus",
+    "LI": "LIRR",
+    "MNR": "Metro-North"
+  }
+}

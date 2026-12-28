@@ -1,0 +1,7 @@
+[
+  {"id": "njt",    "name": "NJ Transit Rail",         "type": "rail"},
+  {"id": "path",   "name": "PATH",                    "type": "rail"},
+  {"id": "subway", "name": "NYC Subway",               "type": "subway"},
+  {"id": "lirr",   "name": "Long Island Rail Road",   "type": "rail"},
+  {"id": "mnr",    "name": "Metro-North Railroad",    "type": "rail"}
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "path:station_note:9st",
+    "agency": "PATH",
+    "routes": ["Journal Square – 33 St", "Hoboken – 33 St"],
+    "route_ids": [],
+    "header": "9 St Station is closed nightly from 11:59 PM until 5 AM",
+    "description": "9 Street Station is closed nightly from 11:59 PM until 5 AM, except on the third Monday of each month, for enhanced cleaning and maintenance. Please enter PATH using Christopher Street or 14 Street stations.",
+    "cause": "Maintenance",
+    "effect": "No Service",
+    "is_planned_work": true,
+    "active_periods": []
+  },
+  {
+    "id": "path:station_note:23st",
+    "agency": "PATH",
+    "routes": ["Journal Square – 33 St", "Hoboken – 33 St"],
+    "route_ids": [],
+    "header": "23 St Station is closed nightly from 11:59 PM until 5 AM for maintenance",
+    "description": "23 Street Station is closed nightly from 11:59 PM until 5 AM for maintenance of the station. Please enter PATH using 14 Street or 33 Street stations.",
+    "cause": "Maintenance",
+    "effect": "No Service",
+    "is_planned_work": true,
+    "active_periods": []
+  },
+  {
+    "id": "path:weekend_service",
+    "agency": "PATH",
+    "routes": ["Newark – World Trade Center", "Hoboken – World Trade Center", "Journal Square – 33 St", "Hoboken – 33 St"],
+    "route_ids": [],
+    "header": "PATH weekend service change: direct JSQ-33 St and HOB-WTC service",
+    "description": "PATH has implemented its most significant weekend service change in more than 20 years. Direct Journal Square–33 St service operates between 10 AM and 9 PM on weekends, and direct Hoboken–World Trade Center service resumes on weekends. The Journal Square–33 St and Hoboken–33 St lines run every 10 minutes; Hoboken–World Trade Center service runs every 20 minutes.",
+    "cause": "Other",
+    "effect": "Modified Service",
+    "is_planned_work": true,
+    "active_periods": []
+  }
+]
